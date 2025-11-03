@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Detection</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+        h1 { color: #2e7d32; }
+        form { margin: 20px auto; max-width: 500px; }
+        input[type="file"] { margin: 10px 0; }
+        input[type="submit"] { background-color: #4caf50; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        input[type="submit"]:hover { background-color: #388e3c; }
+        img { max-width: 300px; margin: 20px 0; }
+        .flash { color: red; }
+        .prediction { color: #d81b60; font-weight: bold; }
+        .remedy { color: #1976d2; }
+        a { color: #4caf50; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>Crop Disease Detection</h1>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="flash">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    <form method="POST" enctype="multipart/form-data">
+        <label>Upload Leaf Image: <input type="file" name="file" accept=".jpg,.jpeg,.png" required></label><br>
+        <input type="submit" value="Detect Disease">
+    </form>
+    {% if image_path %}
+        <h2>Uploaded Image:</h2>
+        <img src="{{ image_path }}" alt="Uploaded Image">
+    {% endif %}
+    {% if prediction %}
+        <h2 class="prediction">Prediction: {{ prediction }}</h2>
+        <h3 class="remedy">Details and Remedies: {{ remedy }}</h3>
+    {% endif %}
+    <a href="/logout">Logout</a>
+</body>
+</html>
